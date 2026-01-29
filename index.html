@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Dark Flappy - Karanlık bir dünyada hayatta kalma oyunu. Dikkatli ol, jumpscare seni bekliyor!">
+    <title>Dark Flappy - Korku Oyunu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Ana oyun container'ı -->
+    <div id="game-container">
+        <!-- Canvas elementi - oyun burada render edilecek -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- UI Overlay - CSS tabanlı butonlar ve menüler -->
+        <div id="ui-overlay">
+            <div id="menu-screen" class="screen hidden">
+                <h1 class="game-title">DARK FLAPPY</h1>
+                <p class="subtitle">Kim oynayacak?</p>
+                <div class="player-buttons">
+                    <button class="player-btn" data-player="mert">
+                        <span class="btn-name">Mert</span>
+                    </button>
+                    <button class="player-btn" data-player="onur">
+                        <span class="btn-name">Onur</span>
+                    </button>
+                    <button class="player-btn" data-player="amir">
+                        <span class="btn-name">Amir</span>
+                    </button>
+                    <button class="player-btn" data-player="mehmet">
+                        <span class="btn-name">Mehmet</span>
+                    </button>
+                </div>
+                <p class="hint">Zıplamak için SPACE veya TIKLA</p>
+            </div>
+
+            <!-- Game Over ekranı -->
+            <div id="gameover-screen" class="screen hidden">
+                <h1 class="gameover-title">ÖLDÜN!</h1>
+                <p class="final-score">Skor: <span id="final-score-value">0</span></p>
+                <div class="gameover-buttons">
+                    <button id="restart-button" class="glow-button danger">
+                        <span class="button-text">Tekrar Dene</span>
+                    </button>
+                    <button id="change-player-button" class="glow-button">
+                        <span class="button-text">Başka Karakter Seç</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Skor göstergesi -->
+            <div id="score-display" class="hidden">
+                <span id="current-score">0</span>
+            </div>
+        </div>
+
+        <!-- Jumpscare görsel overlay -->
+        <div id="jumpscare-overlay" class="hidden">
+            <div id="flash-effect"></div>
+            <div id="scare-image"></div>
+        </div>
+
+        <!-- Yükleme ekranı -->
+        <div id="loading-screen">
+            <div class="loader">
+                <div class="loader-ring"></div>
+                <p>Yükleniyor...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Oyun scripti -->
+    <script src="game.js"></script>
+</body>
+
+</html>
